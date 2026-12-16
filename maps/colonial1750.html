@@ -1,0 +1,319 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G10-4Q · 3 SO WHAT · HIST · W3 Colonial Map to c. 1750</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: map is the page; a narrow side rail holds the step, layers, prompts and the selected item. Stacks on phones. */
+:root{
+  --paper:#F6F2EA; --paper-2:#E9E2D3; --card:#FFFDF8; --line:#D8CFBE;
+  --ink:#1F2A2E; --muted:#5E574C; --accent:#9A4522; --accent-soft:#E9CDBD; --green:#2F5D50;
+  --sea:#DCE5E2; --land:#F3EEE3; --land-line:#B9AE98; --border-line:#9C917E;
+  --cap-a:#C9824F; --cap-b:#2F5D50; --sugar:#9A4522; --settle:#1F2A2E; --aldeia:#2F5D50;
+  --people:#6B4E2E; --brazil:#3F7A3A; --conflict:#B23A2A; --tord:#9A4522;
+  --gold:#B8860B; --route:#5A3E8C; --river:#3B7EA1; --cattle:#7A6A3A;
+  --display:"EB Garamond", Georgia, serif; --body:"Public Sans", Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#161D20; --paper-2:#1F282C; --card:#1C2427; --line:#33403F;
+  --ink:#ECE6DA; --muted:#B4AB9C; --accent:#E0A47F; --accent-soft:#4A3226; --green:#8FC1AF;
+  --sea:#13232A; --land:#273034; --land-line:#57605E; --border-line:#6E776F;
+  --cap-a:#D99A6A; --cap-b:#6FAE97; --sugar:#E0A47F; --settle:#ECE6DA; --aldeia:#8FC1AF;
+  --people:#D8BE98; --brazil:#86C17B; --conflict:#F07D68; --tord:#E0A47F; --gold:#E6C15A; --route:#B9A2E8; --river:#7FB8D6; --cattle:#C9B77E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#161D20; --paper-2:#1F282C; --card:#1C2427; --line:#33403F;
+  --ink:#ECE6DA; --muted:#B4AB9C; --accent:#E0A47F; --accent-soft:#4A3226; --green:#8FC1AF;
+  --sea:#13232A; --land:#273034; --land-line:#57605E; --border-line:#6E776F;
+  --cap-a:#D99A6A; --cap-b:#6FAE97; --sugar:#E0A47F; --settle:#ECE6DA; --aldeia:#8FC1AF;
+  --people:#D8BE98; --brazil:#86C17B; --conflict:#F07D68; --tord:#E0A47F; --gold:#E6C15A; --route:#B9A2E8; --river:#7FB8D6; --cattle:#C9B77E; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 28px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,42px);line-height:1.08;margin:4px 0 0;text-wrap:balance}
+.gq{font-family:var(--display);font-style:italic;font-size:19px;color:var(--muted);margin:6px 0 0;max-width:60ch}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{font:600 15px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;font-variant-numeric:tabular-nums}
+.steps button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.steps button:focus-visible,.toggle input:focus-visible+span,.mk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--sea);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+svg{display:block;width:100%;height:auto}
+.rail{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.panel h2{font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.prompt{font-family:var(--display);font-size:21px;line-height:1.25;margin:0 0 10px}
+.prompt:last-child{margin-bottom:0}
+.reveal{margin-top:10px;font:600 14px var(--body);color:var(--accent);background:none;border:1px solid var(--accent);border-radius:999px;padding:7px 14px;cursor:pointer}
+.answer{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-family:var(--display);font-size:19px;line-height:1.3}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle span{display:flex;align-items:center;gap:8px}
+.sw{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border-line);flex:none;display:grid;place-items:center}
+.toggle input:checked+span .sw{background:var(--ink);border-color:var(--ink)}
+.toggle input:checked+span .sw::after{content:"";width:8px;height:4px;border-left:2px solid var(--paper);border-bottom:2px solid var(--paper);transform:rotate(-45deg) translate(1px,-1px)}
+.toggle input:disabled+span{opacity:.4;cursor:default}
+.key{display:inline-block;width:12px;height:12px;flex:none}
+.detail-title{font-family:var(--display);font-size:22px;font-weight:600;margin:0}
+.detail-meta{font-size:13px;color:var(--muted);margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.detail p{margin:0}
+.note{font-size:12.5px;color:var(--muted);line-height:1.45}
+.note a{color:var(--muted)}
+.lbl{font-family:var(--body);font-size:12.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.lbl.sea{stroke:var(--sea)}
+.plbl{font-family:var(--display);font-style:italic;font-size:15px;fill:var(--people);paint-order:stroke;stroke:var(--land);stroke-width:3px;pointer-events:none;letter-spacing:.02em}
+.caplbl{font-family:var(--body);font-size:11px;font-weight:600;fill:var(--ink);opacity:.85;pointer-events:none;paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mk:hover .rhit+.route,.mk.sel .route{stroke:var(--accent)}
+.rlbl{font-family:var(--body);font-size:12px;font-style:italic;font-weight:600;fill:var(--route);paint-order:stroke;stroke:var(--land);stroke-width:3.5px;pointer-events:none}
+.mk{cursor:pointer}
+.mk:hover .hit,.mk.sel .hit{stroke:var(--accent);stroke-width:2.5px}
+.layer{transition:opacity .35s ease}
+.layer.off{opacity:0;pointer-events:none}
+svg.busy .caplbl.minor{display:none}
+@media (prefers-reduced-motion:reduce){.layer{transition:none}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">G10-4Q · SO WHAT · History W3</div>
+      <h1>From the coast to the interior</h1>
+      <p class="gq">How did gold and cattle connect the interior to the coast and to the Atlantic?</p>
+    </div>
+    <div class="steps" role="group" aria-label="Moment">
+      <button id="s1494" aria-pressed="false" data-step="1494">1494</button>
+      <button id="s1534" aria-pressed="false" data-step="1534">1534–1536</button>
+      <button id="s1600" aria-pressed="false" data-step="1600">c. 1600</button>
+      <button id="s1750" aria-pressed="true" data-step="1750">c. 1750</button>
+    </div>
+  </header>
+
+
+  <div class="grid">
+    <div class="mapbox"><svg id="map" role="img" aria-label="Map of eastern South America with layers for the mines, routes to the mines, the São Francisco river, cattle areas, the Tordesillas line, the captaincies, colonial settlements around 1600, aldeamentos, sugar areas, pau-brasil coast, Indigenous peoples and conflicts"></svg></div>
+
+
+    <div class="rail">
+      <section class="panel" aria-live="polite">
+        <h2 id="phead">c. 1750 · Gold, cattle and the interior</h2>
+        <div id="prompts"></div>
+      </section>
+
+
+      <section class="panel">
+        <h2>Layers</h2>
+        <div class="toggles" id="toggles"></div>
+      </section>
+
+
+      <section class="panel detail" aria-live="polite">
+        <h2>Selected</h2>
+        <div id="detail"><p class="note">Click or tap a point on the map to read about it.</p></div>
+      </section>
+
+
+      <p class="note">Schematic map for class discussion. The Tordesillas line follows its usual school representation (Belém to Laguna); in 1494 nobody knew where 370 leagues fell on the ground. Captaincy limits are a simplified scheme: their exact lines are debated (J. P. Cintra, “Reconstruindo o mapa das capitanias hereditárias”, <i>Anais do Museu Paulista</i>, 2013). Engenho counts: Gandavo and Cardim as compiled from the chroniclers. Routes, river and cattle areas at c. 1750 are schematic (main lines only); dates from the Serviço Geológico do Brasil, “História da mineração”, and standard references. Base map: Natural Earth.</p>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const D = {"W":900,"H":1000,"land":"M383,83L396,81L411,83L415,86L413,88L412,94L410,94L410,100L403,108L404,111L401,115L398,116L394,113L393,118L388,117L386,115L384,121L378,123L372,120L360,123L357,119L354,109L355,106L358,106L358,104L353,103L353,93L355,92L355,86L357,84L361,81L367,80ZM523,686L519,688L518,686L521,684L522,685ZM409,777L407,774L411,771L412,772L410,777ZM412,817L410,818L411,809L413,807L414,806L415,808L412,815ZM494,706L494,708L490,707L493,702L495,703L495,705ZM326,113L324,114L330,105L330,99L337,91L341,91L344,94L341,103L331,111ZM514,152L511,155L512,148L514,146L514,149ZM661,415L660,414L663,412L663,409L665,412ZM657,425L655,426L654,424L657,423ZM504,111L501,111L502,109L504,109ZM380,70L381,71L377,77L373,78L370,76L366,76L364,73L366,71L376,69ZM366,27L362,28L360,25L361,22L365,22L366,26ZM357,80L350,85L347,84L347,81L348,79L352,78L357,79ZM387,80L378,79L383,75L389,75L389,78ZM362,73L362,77L357,75L362,66L362,63L364,62L365,70ZM369,67L367,68L366,64L370,61L372,60L372,63ZM347,-5L356,20L355,22L358,23L361,30L372,32L374,34L376,40L376,47L361,60L354,71L348,73L345,78L340,79L337,87L330,96L329,103L324,107L324,111L322,113L316,112L308,116L305,116L314,117L317,119L340,108L350,101L352,102L350,107L352,108L352,112L356,119L356,122L363,128L370,124L380,126L391,121L383,145L387,141L393,126L399,124L406,115L409,115L413,118L413,116L415,115L412,112L414,108L413,106L417,103L416,101L421,96L429,94L436,94L439,96L439,93L443,93L447,96L455,97L460,102L470,103L470,105L474,105L489,112L493,121L499,114L508,121L507,123L510,121L513,129L510,134L507,135L510,137L513,133L516,132L517,137L513,138L508,159L516,152L519,142L521,140L524,141L521,147L522,149L526,144L534,141L541,141L541,139L543,138L557,141L563,145L572,148L578,149L581,147L595,152L617,148L630,150L668,172L679,185L690,194L698,197L701,203L707,203L716,207L732,206L743,208L747,211L751,219L762,264L760,274L761,281L758,293L753,306L742,322L736,327L734,326L734,330L721,347L715,349L707,355L703,362L701,362L701,365L698,370L698,366L697,367L695,370L694,377L688,389L680,402L670,411L667,411L667,406L663,402L661,406L658,407L661,410L652,428L655,428L653,440L654,441L656,439L653,456L658,488L649,523L651,537L642,545L638,552L636,562L637,580L635,588L629,592L625,598L624,605L621,607L619,615L614,621L609,624L602,640L604,654L585,663L578,670L579,676L577,680L553,681L550,679L551,675L548,674L546,676L547,681L539,683L529,685L527,683L535,682L530,679L523,682L510,683L509,687L512,689L510,691L502,692L496,698L493,698L489,704L476,704L453,716L428,738L425,739L427,740L426,742L419,749L420,746L414,745L414,749L412,750L408,750L406,748L407,752L411,752L414,755L410,761L407,762L409,762L410,764L409,771L405,774L408,778L407,786L409,791L410,805L408,811L409,826L404,836L404,840L392,849L380,863L372,876L366,895L354,914L344,926L324,941L321,945L321,937L322,936L325,938L330,935L336,928L341,926L344,920L344,915L348,914L349,909L356,903L355,895L356,894L358,896L359,889L347,893L347,890L343,888L340,883L340,889L344,893L341,896L340,904L338,902L338,907L335,911L336,913L323,923L317,938L319,947L313,955L309,968L303,980L284,998L282,1005L162,1005L158,1000L157,994L160,980L159,978L165,974L167,969L163,956L164,971L162,974L158,975L155,992L158,1005L-5,1005L-5,-5Z","borders":"M10,-5L15,8L14,13L31,15L30,22L23,24L14,28L10,38L7,40L2,40L-5,45M163,956L165,951L164,938L168,935L169,929L167,926L172,915L171,910L173,909L172,899L179,888L180,890L189,890L191,886L198,885L219,905L219,913L225,913L230,907L241,920L244,920L256,926L261,934L277,943L281,954L293,962L289,970L283,975L283,993L287,995M266,-5L266,5L261,14L257,17L254,17L252,14L248,14L245,10L244,12L228,15L220,12L219,16L216,19L222,25L222,28L219,30L202,25L196,16L192,6L189,4L187,-5M207,27L198,29L194,28L191,25L185,27L180,33L174,33L169,35L168,38L160,36L158,39L156,39L155,44L147,46L144,43L137,42L129,33L126,32L126,30L124,29L124,19L120,16L118,11L118,0L120,-5M314,-5L308,11L302,18L296,21L290,20L288,17L283,19L276,17L268,23L263,22L255,17M179,888L184,883L186,878L196,870L203,861L203,858L208,855L222,835L228,835L228,832L226,831L227,829L235,825L237,822L243,820L244,817L248,815L248,812L250,810L254,810L255,808L263,807L267,802L268,803L275,798L278,791L277,785L279,772L275,765L274,757L267,752L265,754L260,755L255,754M164,604L169,612L169,617L171,618L171,624L173,626L171,634L172,636L170,640L170,657L200,661L204,660L208,656L215,662L224,662L227,670L230,673L229,682L232,692L231,696L234,701L235,708L238,710L243,710L255,704L265,711L263,713L264,718L260,734L260,741L255,750L255,766L252,781L250,785L248,785L242,791L242,793L234,795L234,797L231,799L227,807L218,803L214,805L209,811L204,808L199,809L197,807L184,807L164,802L153,804L152,800L157,792L160,791L160,789L162,788L162,785L164,784L163,777L166,771L171,766L175,757L180,753L180,751L178,747L170,739L162,736L159,737L155,733L150,732L133,722L120,712L105,709L91,703L90,700L71,687L57,666L50,662L59,628L59,614L66,605L72,590L117,580L141,580L164,594L164,604L172,599L165,592L174,573L176,573L176,571L174,570L179,553L182,551L180,550L177,544L173,532L169,532L158,524L156,510L160,505L160,499L113,499L111,478L103,468L110,467L110,455L105,443L107,437L104,433L90,425L69,425L63,416L57,416L45,411L40,407L38,403L34,405L27,400L21,398L17,400L4,398L2,393L-5,388M50,660L47,658L45,654L19,654L16,656L8,671L7,677L0,660L-5,658","tord":[[407,-77],[407,1003]],"tordX":407,"rightX":905,"caps":[{"n":"Itamaracá","d":"Pero Lopes de Sousa","x":407,"y":247,"w":478,"h":30,"lab":[427,262]},{"n":"Pernambuco","d":"Duarte Coelho","x":407,"y":277,"w":478,"h":70,"lab":[427,312]},{"n":"Baía de Todos os Santos","d":"Francisco Pereira Coutinho","x":407,"y":347,"w":478,"h":65,"lab":[427,380]},{"n":"Ilhéus","d":"Jorge de Figueiredo Correia","x":407,"y":412,"w":478,"h":72,"lab":[427,448]},{"n":"Porto Seguro","d":"Pero do Campo Tourinho","x":407,"y":484,"w":478,"h":64,"lab":[427,516]},{"n":"Espírito Santo","d":"Vasco Fernandes Coutinho","x":407,"y":548,"w":478,"h":78,"lab":[427,587]},{"n":"São Tomé","d":"Pero de Góis","x":407,"y":626,"w":478,"h":39,"lab":[427,646]},{"n":"São Vicente I","d":"Martim Afonso de Sousa","x":407,"y":665,"w":478,"h":33,"lab":[427,682]},{"n":"Santo Amaro","d":"Pero Lopes de Sousa","x":407,"y":698,"w":478,"h":7,"lab":[427,702]},{"n":"São Vicente II","d":"Martim Afonso de Sousa","x":407,"y":705,"w":478,"h":33,"lab":[427,721]},{"n":"Santana","d":"Pero Lopes de Sousa","x":407,"y":738,"w":478,"h":100,"lab":[427,787]},{"n":"Maranhão I","d":"João de Barros e Aires da Cunha","x":407,"y":-77,"w":120,"h":324,"lab":[467,195]},{"n":"Maranhão II","d":"Fernando Álvares de Andrade","x":527,"y":-77,"w":89,"h":324,"lab":[572,195]},{"n":"Ceará","d":"Antônio Cardoso de Barros","x":616,"y":-77,"w":77,"h":324,"lab":[655,195]},{"n":"Rio Grande","d":"João de Barros e Aires da Cunha","x":693,"y":-77,"w":192,"h":324,"lab":[789,195]}],"settle":[{"n":"São Vicente","y":"1532","lon":-46.39,"lat":-23.96,"t":"First vila (1532), founded by Martim Afonso de Sousa. Santos (c. 1546) is next to it.","xy":[466,708]},{"n":"São Paulo de Piratininga","y":"1554","lon":-46.63,"lat":-23.55,"t":"Jesuit college on the plateau (1554); a vila from 1560.","xy":[459,697]},{"n":"Rio de Janeiro","y":"1565","lon":-43.17,"lat":-22.91,"t":"Founded in 1565, during the war against the French and the Tamoio.","xy":[548,679]},{"n":"Vila Velha / Vitória","y":"1535–1551","lon":-40.33,"lat":-20.32,"t":"Seat of the captaincy of Espírito Santo.","xy":[621,608]},{"n":"Porto Seguro","y":"1535","lon":-39.07,"lat":-16.45,"t":"Vila of the captaincy of Porto Seguro.","xy":[653,504]},{"n":"Ilhéus","y":"1536","lon":-39.05,"lat":-14.79,"t":"Vila of São Jorge dos Ilhéus. Gandavo (c. 1570) counts “oito engenhos” in the captaincy.","xy":[653,459]},{"n":"Salvador","y":"1549","lon":-38.51,"lat":-12.97,"t":"City founded by the Crown in 1549: seat of the Governo-Geral.","xy":[667,411]},{"n":"São Cristóvão","y":"1590","lon":-37.21,"lat":-11.01,"t":"Founded in 1590, after the conquest of Sergipe.","xy":[700,360]},{"n":"Olinda","y":"1535","lon":-34.86,"lat":-8.01,"t":"Seat of Pernambuco, the captaincy that grew richest from sugar.","xy":[761,282]},{"n":"Filipeia","y":"1585","lon":-34.88,"lat":-7.12,"t":"Founded in 1585, during the war with the Potiguara.","xy":[760,259]},{"n":"Natal","y":"1599","lon":-35.21,"lat":-5.79,"t":"Forte dos Reis Magos (1598) and city (1599).","xy":[752,225]}],"aldeias":[{"n":"Jesuit aldeias of Bahia","y":"c. 1558–1561","lon":-38.25,"lat":-12.55,"t":"Aldeamentos set up near Salvador under governor Mem de Sá.","xy":[674,400]},{"n":"Reis Magos (Nova Almeida)","y":"1580","lon":-40.19,"lat":-20.05,"t":"Jesuit aldeamento (1580); its church, built with Tupiniquim and Temiminó labor, opened in 1615.","xy":[624,601]},{"n":"São Lourenço dos Índios","y":"1568","lon":-43.1,"lat":-22.8,"t":"Temiminó aldeamento in Niterói, tied to their alliance with the Portuguese in the Guanabara war.","xy":[550,676]},{"n":"M’Boy (Embu)","y":"16th–17th c.","lon":-46.85,"lat":-23.65,"t":"Jesuit aldeamento near São Paulo. The present church dates from the late 17th century.","xy":[454,700]}],"sugar":[{"n":"Pernambuco","r":30,"lon":-35.2,"lat":-8.2,"t":"Largest concentration of engenhos: 23 in 1576 (Gandavo) and 66 in 1584 (Cardim), according to the chroniclers.","xy":[752,287]},{"n":"Recôncavo (Bahia)","r":24,"lon":-38.7,"lat":-12.7,"t":"Second large sugar area, around the Bay of All Saints.","xy":[662,404]},{"n":"Itamaracá / Paraíba","r":11,"lon":-34.95,"lat":-7.3,"t":"Engenhos spreading after the conquest of Paraíba (1585).","xy":[758,264]},{"n":"Ilhéus","r":9,"lon":-39.1,"lat":-14.6,"t":"“oito engenhos” (Gandavo, c. 1570), under Aimoré attacks.","xy":[652,454]},{"n":"Espírito Santo","r":7,"lon":-40.4,"lat":-20.5,"t":"A few engenhos.","xy":[619,613]},{"n":"Rio de Janeiro","r":7,"lon":-43.3,"lat":-22.8,"t":"Engenhos starting after 1565.","xy":[545,676]},{"n":"São Vicente","r":7,"lon":-46.5,"lat":-23.9,"t":"First engenhos (1530s); small output by 1600.","xy":[463,707]}],"brazil":[{"n":"Cabo Frio","lon":-42.02,"lat":-22.88,"t":"Pau-brasil extraction area; in 1511 the ship Bretoa loaded wood, Indigenous captives and animals here.","xy":[577,678]},{"n":"Porto Seguro","lon":-39.3,"lat":-16.2,"t":"Pau-brasil coast since the first voyages.","xy":[647,497]},{"n":"Pernambuco / Itamaracá","lon":-35.1,"lat":-7.6,"t":"Feitoria and pau-brasil extraction in the first decades.","xy":[754,272]},{"n":"Bahia","lon":-38.9,"lat":-11.8,"t":"Extraction and barter on the Bahia coast.","xy":[657,381]}],"peoples":[{"n":"Tupinambá","lon":-44.6,"lat":-2.9,"xy":[511,151]},{"n":"Tremembé","lon":-40.1,"lat":-3.3,"xy":[627,161]},{"n":"Potiguara","lon":-37.3,"lat":-5.6,"xy":[698,220]},{"n":"Caeté","lon":-36.6,"lat":-9.6,"xy":[716,324]},{"n":"Tupinambá","lon":-40.6,"lat":-11.2,"xy":[614,365]},{"n":"Aimoré","lon":-41.8,"lat":-16.3,"xy":[583,500]},{"n":"Tupiniquim","lon":-41.6,"lat":-18.7,"xy":[588,564]},{"n":"Goitacá","lon":-41.9,"lat":-21.4,"xy":[580,637]},{"n":"Tamoio","lon":-45.3,"lat":-21.6,"xy":[493,643]},{"n":"Tupiniquim","lon":-47.6,"lat":-24.2,"xy":[435,715]},{"n":"Carijó","lon":-49.6,"lat":-27,"xy":[383,795]}],"conflict":[{"n":"War against the Potiguara","y":"until 1599","lon":-36.4,"lat":-6.4,"t":"Potiguara resistance, allied with the French, until the peace of 1599.","xy":[721,241]},{"n":"Santidade de Jaguaripe","y":"1580s","lon":-39.6,"lat":-12.2,"t":"Indigenous movement that drew workers away from the Recôncavo engenhos.","xy":[639,391]},{"n":"Aimoré attacks","y":"late 16th c.","lon":-40.7,"lat":-15.3,"t":"Attacks that emptied engenhos in Ilhéus and Porto Seguro.","xy":[611,473]},{"n":"Tamoio Confederation and France Antarctique","y":"1554–1567","lon":-44.4,"lat":-22.3,"t":"Tupinambá (Tamoio) allied with the French against the Portuguese and the Temiminó.","xy":[517,662]}],"inland":[220,256]};
+const D2 = {"mines":[{"n":"Vila Rica (Ouro Preto)","y":"vila 1711","lon":-43.5,"lat":-20.39,"t":"Heart of the gold district. The Crown taxed the gold with the quinto, one fifth of all gold extracted; from 1720 Vila Rica was the seat of the new captaincy of Minas Gerais.","xy":[540,610]},{"n":"Vila do Carmo (Mariana)","y":"vila 1711","lon":-43.42,"lat":-20.38,"t":"One of the first vilas of the mines; city and bishopric in 1745.","xy":[542,610]},{"n":"Sabará","y":"vila 1711","lon":-43.81,"lat":-19.89,"t":"Vila Real de Sabará, on the rio das Velhas, where the route from Bahia and the São Francisco valley reached the mines.","xy":[532,596]},{"n":"São João del-Rei","y":"vila 1713","lon":-44.26,"lat":-21.14,"t":"Rio das Mortes district, on the routes from São Paulo and Rio; scene of fighting in the Guerra dos Emboabas.","xy":[520,630]},{"n":"Arraial do Tejuco (Diamantina)","y":"1720s","lon":-43.6,"lat":-18.24,"t":"Diamonds found in the 1720s; the Crown later closed the area as a tightly controlled Diamond District.","xy":[537,552]},{"n":"Cuiabá","y":"1718–1719","lon":-56.1,"lat":-15.6,"t":"Gold found in 1718–1719, far to the west. Reached by river convoys (monções) from São Paulo, months of travel.","xy":[217,481]},{"n":"Vila Boa de Goiás","y":"1720s","lon":-50.14,"lat":-15.93,"t":"Gold found by the expedition of Bartolomeu Bueno da Silva in the 1720s.","xy":[370,490]}],"routes":[{"n":"Caminho Velho","y":"from the 1690s","t":"The old route from Paraty and São Paulo across the Serra da Mantiqueira: long, with a sea leg between Paraty and Rio.","dash":"2 5","d":"M459,697L487,682L496,677L500,669L511,648L520,630L532,620L540,610M509,688L496,677","lab":[476,654],"anchor":"end","lb":"Caminho Velho"},{"n":"Caminho Novo","y":"c. 1702","t":"Opened by Garcia Rodrigues Paes from about 1702 (completed later in the decade): a direct road from Rio de Janeiro to the mines. Gold, supplies and enslaved Africans moved along it; gold left through Rio.","dash":"","d":"M548,679L548,668L545,658L543,647L533,633L536,621L540,610","lab":[565,651],"anchor":"start","lb":"Caminho Novo"},{"n":"Route from Bahia (São Francisco valley)","y":"late 17th–18th c.","t":"From Salvador and the Recôncavo up the São Francisco valley and the rio das Velhas to Sabará: cattle and supplies from the sertão. The Crown tried to limit trade on it to control gold smuggling.","dash":"8 5","d":"M667,411L656,402L621,410L588,423L545,428L527,465L509,513L517,550L532,596","lab":[603,441],"anchor":"start","lb":"Bahia route"},{"n":"Monções (river convoys)","y":"1720s onward","t":"Canoe convoys from Porto Feliz (São Paulo) down the Tietê and through the Paraná, Pardo, Taquari and Paraguai rivers to Cuiabá: five months or more, attacked by the Paiaguá.","dash":"1 4","d":"M437,688L394,671L340,618L307,635L263,599L251,559L204,569L184,556L199,508L217,481","lab":[297,588],"anchor":"end","lb":"Monções"},{"n":"Caminho do Viamão (tropeiros)","y":"1730s onward","t":"Tropeiros drove mules and cattle from the southern campos to the fair at Sorocaba; the mules then carried goods to the mines.","dash":"6 3 1 3","d":"M347,884L358,853L365,818L376,783L392,750L409,726L438,696","lab":[376,812],"anchor":"end","lb":"Caminho do Viamão"}],"river":{"n":"Rio São Francisco","t":"The “river of national unity” of later writers: in the colony a corridor of cattle ranches (currais) linking Bahia and Pernambuco to the interior and the mines.","d":"M460,605L486,577L503,528L518,478L542,419L549,362L573,334L616,319L675,318L706,334L721,347","lab":[588,320]},"cattle":[{"n":"Currais of the São Francisco","r":38,"lon":-42.6,"lat":-11.6,"t":"Cattle ranches along the São Francisco: oxen and meat for the engenhos of Bahia and Pernambuco and, in the 18th century, for the mining towns. Cattle expansion pushed into Indigenous territories.","xy":[563,376]},{"n":"Sertão of Piauí and Ceará","r":32,"lon":-41.6,"lat":-6.6,"t":"Cattle spread inland from Bahia and Pernambuco in the late 17th century, with wars against Indigenous peoples of the sertão.","xy":[588,246]},{"n":"Southern campos","r":30,"lon":-52.3,"lat":-29.4,"t":"Cattle and mules on the southern grasslands (Viamão, Rio Grande), sent north by tropeiros.","xy":[314,864]}],"trop":[{"n":"Sorocaba fair","y":"18th c.","lon":-47.46,"lat":-23.5,"t":"Mule fair: tropeiros brought animals from the south and sold them; mule trains (tropas) were the trucks of the colony, carrying goods to the mines.","xy":[438,696]}],"capital":[{"n":"Salvador, capital until 1763","y":"1549–1763","lon":-38.51,"lat":-12.97,"t":"Seat of the Governo-Geral since 1549 and still the great sugar and slave-trade port of Bahia.","xy":[667,411]},{"n":"Rio de Janeiro, capital","y":"1763","lon":-43.17,"lat":-22.91,"t":"The capital of the Estado do Brasil moved from Salvador to Rio de Janeiro in 1763: the colony’s centre shifted south, toward the mines and the port that exported their gold.","xy":[548,679]}],"peoples":[{"n":"Kayapó","lon":-48.6,"lat":-18.6,"xy":[409,561]},{"n":"Botocudo (Aimoré)","lon":-41,"lat":-17.6,"xy":[603,534]},{"n":"Bororo","lon":-55,"lat":-17,"xy":[245,518]},{"n":"Paiaguá","lon":-58.6,"lat":-20.6,"xy":[153,616]},{"n":"Xakriabá","lon":-44.8,"lat":-14.4,"xy":[506,449]}],"conflict":[{"n":"Guerra dos Emboabas","y":"1708–1709","lon":-44.75,"lat":-21.75,"t":"Paulistas, who had found the gold, fought newcomers from Portugal and other captaincies (the emboabas) for control of the mines.","xy":[508,647]},{"n":"Revolt of Vila Rica","y":"1720","lon":-42.3,"lat":-19.5,"t":"Revolt against the foundry houses where gold had to be melted and the quinto collected; the Crown crushed it and created the captaincy of Minas Gerais.","xy":[570,586]},{"n":"Paiaguá attacks on the monções","y":"1720s–1730s","lon":-57.9,"lat":-17.6,"t":"The Paiaguá, a canoe people of the Paraguai river, attacked the convoys to Cuiabá.","xy":[171,534]}]};
+const NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById('map');
+svg.setAttribute('viewBox',`0 0 ${D.W} ${D.H}`);
+const el=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+const defs=el('defs',{},svg);
+const cp=el('clipPath',{id:'landclip'},defs); el('path',{d:D.land},cp);
+const pat=el('pattern',{id:'hatch',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+el('rect',{width:6,height:6,fill:'var(--land)'},pat); el('line',{x1:0,y1:0,x2:0,y2:6,stroke:'var(--cap-a)','stroke-width':1.2,opacity:.45},pat);
+
+
+el('rect',{x:0,y:0,width:D.W,height:D.H,fill:'var(--sea)'},svg);
+el('path',{d:D.land,fill:'var(--land)',stroke:'var(--land-line)','stroke-width':0.8},svg);
+
+
+const L={};
+const layer=(id)=>{L[id]=el('g',{class:'layer off',id:'L-'+id},svg);return L[id];};
+
+
+// modern borders
+const gB=layer('borders');
+el('path',{d:D.borders,fill:'none',stroke:'var(--border-line)','stroke-width':0.9,'stroke-dasharray':'3 3','clip-path':'url(#landclip)'},gB);
+
+
+// captaincies
+const gC=layer('caps');
+const gCc=el('g',{'clip-path':'url(#landclip)'},gC);
+D.caps.forEach((c,i)=>{
+  el('rect',{x:c.x,y:c.y,width:c.w,height:c.h,fill:i%2?'var(--cap-b)':'var(--cap-a)',opacity:.16},gCc);
+  el('rect',{x:c.x,y:c.y,width:c.w,height:c.h,fill:'none',stroke:'var(--cap-a)','stroke-width':1},gCc);
+});
+D.caps.forEach(c=>{ if(Math.abs(c.h)<14) return; if(!(c.n.startsWith('Maranhão')||c.n==='Ceará'||c.n==='Rio Grande')) c.lab=[D.tordX+10,c.lab[1]]; const minor=/São Vicente|Santo Amaro/.test(c.n); const t=el('text',{x:c.lab[0],y:c.lab[1]+4,class:'caplbl'+(minor?' minor':''),'text-anchor':c.n.startsWith('Maranhão')||c.n==='Ceará'||c.n==='Rio Grande'?'middle':'start'},gC); t.textContent=c.n; });
+
+
+// peoples
+const gP=layer('peoples');
+D.peoples.forEach(p=>{const t=el('text',{x:p.xy[0],y:p.xy[1],class:'plbl','text-anchor':'middle'},gP);t.textContent=p.n;});
+const tInt=el('text',{x:330,y:470,class:'plbl','text-anchor':'middle'},gP); tInt.textContent='many other peoples inland';
+
+
+// pau-brasil
+const gW=layer('brazil');
+// sugar
+const gS=layer('sugar');
+// aldeias, settlements, conflicts
+const gA=layer('aldeias'); const gT=layer('settle'); const gX=layer('conflict');
+
+
+// Tordesillas
+const gL=layer('tord');
+el('line',{x1:D.tord[0][0],y1:D.tord[0][1],x2:D.tord[1][0],y2:D.tord[1][1],stroke:'var(--tord)','stroke-width':3,'stroke-dasharray':'10 6'},gL);
+const tl1=el('text',{x:D.tordX-10,y:60,class:'lbl sea','text-anchor':'end'},gL); tl1.textContent='Castile';
+const tl2=el('text',{x:D.tordX+10,y:60,class:'lbl sea'},gL); tl2.textContent='Portugal';
+const tl3=el('text',{x:D.tordX+10,y:D.H-24,class:'lbl'},gL); tl3.textContent='Tordesillas line (1494)';
+
+
+const off={ 'São Paulo de Piratininga':[-10,-8,'end'], 'M’Boy (Embu)':[-10,12,'end'], 'São Vicente':[10,14,'start'],
+  'Rio de Janeiro':[10,14,'start'], 'São Lourenço dos Índios':[10,-8,'start'], 'Salvador':[10,12,'start'],
+  'Jesuit aldeias of Bahia':[10,-8,'start'], 'Natal':[10,-4,'start'], 'Olinda':[10,10,'start'], 'Filipeia':[10,2,'start'], 'Reis Magos (Nova Almeida)':[10,-8,'start'], 'Vila Velha / Vitória':[10,14,'start'] };
+
+
+let selected=null;
+const detail=document.getElementById('detail');
+function show(kind,o,node){
+  if(selected) selected.classList.remove('sel'); selected=node; node.classList.add('sel');
+  detail.innerHTML='';
+  const h=document.createElement('p'); h.className='detail-title'; h.textContent=o.n; detail.appendChild(h);
+  const m=document.createElement('p'); m.className='detail-meta'; m.textContent=kind+(o.y?' · '+o.y:''); detail.appendChild(m);
+  const t=document.createElement('p'); t.textContent=o.t||''; detail.appendChild(t);
+}
+function marker(g,o,kind,draw,labelCls){
+  const m=el('g',{class:'mk',tabindex:0,role:'button','aria-label':o.n+(o.y?' ('+o.y+')':'')},g);
+  draw(m,o.xy[0],o.xy[1]);
+  if(labelCls!==null){
+    const [dx,dy,anc]=off[o.n]||[10,4,'start'];
+    const t=el('text',{x:o.xy[0]+dx,y:o.xy[1]+dy,class:'lbl sea','text-anchor':anc},g); t.textContent=o.n;
+  }
+  const act=()=>show(kind,o,m);
+  m.addEventListener('click',act); m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+}
+D.brazil.forEach(o=>marker(gW,o,'Pau-brasil',(m,x,y)=>{el('path',{class:'hit',d:`M${x} ${y-8}L${x+7} ${y}L${x} ${y+8}L${x-7} ${y}Z`,fill:'var(--brazil)',stroke:'var(--land)','stroke-width':1.5},m);},null));
+D.sugar.forEach(o=>marker(gS,o,'Sugar area',(m,x,y)=>{el('circle',{class:'hit',cx:x,cy:y,r:o.r,fill:'var(--sugar)','fill-opacity':.28,stroke:'var(--sugar)','stroke-width':1.2},m);},null));
+D.aldeias.forEach(o=>marker(gA,o,'Aldeamento',(m,x,y)=>{el('path',{class:'hit',d:`M${x} ${y-8}L${x+7} ${y+5}L${x-7} ${y+5}Z`,fill:'var(--aldeia)',stroke:'var(--land)','stroke-width':1.5},m);},''));
+D.settle.forEach(o=>marker(gT,o,'Settlement',(m,x,y)=>{el('rect',{class:'hit',x:x-5,y:y-5,width:10,height:10,fill:'var(--settle)',stroke:'var(--land)','stroke-width':1.5},m);},''));
+D.conflict.forEach(o=>marker(gX,o,'Conflict / contested',(m,x,y)=>{
+  el('circle',{class:'hit',cx:x,cy:y,r:11,fill:'var(--land)',stroke:'var(--conflict)','stroke-width':2},m);
+  el('path',{d:`M${x-5} ${y-5}L${x+5} ${y+5}M${x+5} ${y-5}L${x-5} ${y+5}`,stroke:'var(--conflict)','stroke-width':2.4,'stroke-linecap':'round'},m);},null));
+
+
+// c. 1750 layers (lower ones first)
+const gR=layer('river');
+el('path',{d:D2.river.d,fill:'none',stroke:'var(--river)','stroke-width':3,'stroke-linecap':'round'},gR);
+const rv=el('g',{class:'mk',tabindex:0,role:'button','aria-label':D2.river.n},gR);
+el('path',{d:D2.river.d,fill:'none',stroke:'transparent','stroke-width':14},rv);
+const rvl=el('text',{x:D2.river.lab[0],y:D2.river.lab[1],class:'lbl sea','text-anchor':'middle',style:'fill:var(--river)'},gR); rvl.textContent='Rio São Francisco';
+rv.addEventListener('click',()=>show('River',D2.river,rv)); rv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show('River',D2.river,rv);}});
+const gK=layer('cattle');
+D2.cattle.forEach(o=>marker(gK,o,'Cattle area',(m,x,y)=>{el('ellipse',{class:'hit',cx:x,cy:y,rx:o.r,ry:o.r*0.75,fill:'var(--cattle)','fill-opacity':.22,stroke:'var(--cattle)','stroke-width':1.4,'stroke-dasharray':'4 3'},m);},null));
+D2.cattle.forEach(o=>{const t=el('text',{x:o.xy[0],y:o.xy[1]+4,class:'rlbl','text-anchor':'middle',style:'fill:var(--cattle)'},gK); t.textContent='cattle';});
+const gRo=layer('routes');
+D2.routes.forEach(o=>{
+  const m=el('g',{class:'mk',tabindex:0,role:'button','aria-label':o.n+' ('+o.y+')'},gRo);
+  el('path',{class:'rhit',d:o.d,fill:'none',stroke:'transparent','stroke-width':14},m);
+  el('path',{class:'route hit',d:o.d,stroke:'var(--route)','stroke-width':2.6,'stroke-dasharray':o.dash||'none'},m);
+  const t=el('text',{x:o.lab[0],y:o.lab[1],class:'rlbl','text-anchor':o.anchor},gRo); t.textContent=o.lb||o.n;
+  const act=()=>show('Route',o,m); m.addEventListener('click',act); m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+});
+const gP2=layer('peoples18');
+D2.peoples.forEach(p=>{const t=el('text',{x:p.xy[0],y:p.xy[1],class:'plbl','text-anchor':'middle'},gP2);t.textContent=p.n;});
+const gM=layer('mines'); const gTr=layer('trop'); const gCa=layer('capital'); const gX2=layer('conflict18');
+Object.assign(off,{'Sabará':[-10,-4,'end'],'São João del-Rei':[-10,-6,'end'],'Vila Rica (Ouro Preto)':[10,8,'start'],'Arraial do Tejuco (Diamantina)':[10,0,'start'],'Cuiabá':[0,-12,'middle'],'Vila Boa de Goiás':[0,-12,'middle'],'Sorocaba fair':[-10,10,'end'],'Rio de Janeiro, capital':[12,16,'start'],'Salvador, capital until 1763':[12,4,'start']});
+D2.mines.forEach(o=>marker(gM,o,'Gold or diamonds',(m,x,y)=>{el('circle',{class:'hit',cx:x,cy:y,r:6.5,fill:'var(--gold)',stroke:'var(--land)','stroke-width':1.5},m);}, /Mariana/.test(o.n)?null:''));
+D2.trop.forEach(o=>marker(gTr,o,'Tropeiros',(m,x,y)=>{el('rect',{class:'hit',x:x-6,y:y-6,width:12,height:12,transform:`rotate(45 ${x} ${y})`,fill:'var(--cattle)',stroke:'var(--land)','stroke-width':1.5},m);},''));
+D2.capital.forEach(o=>marker(gCa,o,'Capital',(m,x,y)=>{el('circle',{class:'hit',cx:x,cy:y,r:9,fill:'none',stroke:'var(--settle)','stroke-width':2.2},m);el('circle',{cx:x,cy:y,r:4,fill:'var(--settle)'},m);},''));
+D2.conflict.forEach(o=>marker(gX2,o,'Conflict / contested',(m,x,y)=>{
+  el('circle',{class:'hit',cx:x,cy:y,r:11,fill:'var(--land)',stroke:'var(--conflict)','stroke-width':2},m);
+  el('path',{d:`M${x-5} ${y-5}L${x+5} ${y+5}M${x+5} ${y-5}L${x-5} ${y+5}`,stroke:'var(--conflict)','stroke-width':2.4,'stroke-linecap':'round'},m);},null));
+
+
+// layer controls
+const LAYERS=[
+  ['tord','Tordesillas line','<span class="key" style="border-top:3px dashed var(--tord);height:0;margin-top:6px"></span>'],
+  ['caps','Captaincies','<span class="key" style="background:url(#);background:var(--cap-a);opacity:.5;border-radius:2px"></span>'],
+  ['peoples','Indigenous peoples','<span class="key" style="font:italic 15px var(--display);color:var(--people);width:auto;height:auto">Aa</span>'],
+  ['borders','Present-day borders','<span class="key" style="border-top:1.5px dashed var(--border-line);height:0;margin-top:6px"></span>'],
+  ['brazil','Pau-brasil coast','<span class="key" style="background:var(--brazil);transform:rotate(45deg) scale(.8)"></span>'],
+  ['settle','Vilas and cities','<span class="key" style="background:var(--settle)"></span>'],
+  ['aldeias','Aldeamentos','<span class="key" style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid var(--aldeia)"></span>'],
+  ['sugar','Sugar areas','<span class="key" style="background:var(--sugar);opacity:.45;border-radius:50%"></span>'],
+  ['conflict','Conflicts c. 1600','<span class="key" style="border:2px solid var(--conflict);border-radius:50%"></span>'],
+  ['mines','Gold and diamonds','<span class="key" style="background:var(--gold);border-radius:50%"></span>'],
+  ['routes','Routes to the mines','<span class="key" style="border-top:3px solid var(--route);height:0;margin-top:6px"></span>'],
+  ['river','Rio São Francisco','<span class="key" style="border-top:3px solid var(--river);height:0;margin-top:6px"></span>'],
+  ['cattle','Cattle areas','<span class="key" style="background:var(--cattle);opacity:.5;border-radius:50%"></span>'],
+  ['trop','Tropeiros (Sorocaba)','<span class="key" style="background:var(--cattle);transform:rotate(45deg) scale(.8)"></span>'],
+  ['capital','Capitals','<span class="key" style="border:2px solid var(--settle);border-radius:50%"></span>'],
+  ['peoples18','Interior peoples','<span class="key" style="font:italic 15px var(--display);color:var(--people);width:auto;height:auto">Aa</span>'],
+  ['conflict18','Conflicts c. 1750','<span class="key" style="border:2px solid var(--conflict);border-radius:50%"></span>'],
+];
+const STEP={
+  '1494':{on:['tord','peoples'],avail:['tord','peoples','borders'],
+    head:'1494 · Treaty of Tordesillas',
+    q:['In 1494, how many Portuguese lived east of this line?','What does this line prove? What does it not prove?'],
+    a:'A line on a map can create a claim before any occupation exists.'},
+  '1534':{on:['tord','caps','peoples'],avail:['tord','caps','peoples','borders','brazil'],
+    head:'1534–1536 · Hereditary captaincies',
+    q:['Portugal drew these divisions on a map. Did Portugal control everything inside them?','What evidence would we need to prove actual control?'],
+    a:'Political claim ≠ effective control. Settlements, institutions, people, labor, forts, missions and production are the evidence.'},
+  '1600':{on:['tord','caps','settle','aldeias','sugar','conflict'],avail:['tord','caps','peoples','borders','brazil','settle','aldeias','sugar','conflict'],
+    head:'c. 1600 · Occupied Brazil',
+    q:['Where does colonial presence look stronger? Where weaker? Where contested?','Compare the captaincy grid with the points. What does the comparison show?','What is still missing from this map?'],
+    a:'Colonial occupation was gradual, uneven and contested: strong around Olinda and Salvador, thin elsewhere, and always shaped by Indigenous peoples.'},
+  '1750':{on:['borders','sugar','mines','routes','river','cattle','trop','capital','peoples18','conflict18'],avail:LAYERS.map(l=>l[0]),
+    head:'c. 1750 · Gold, cattle and the interior',
+    q:['Thousands of people moved to the mines. Where did their food, animals and tools come from? Follow the routes.','Which flows stayed inside the colony, and which crossed the Atlantic?','Is the sugar coast gone? What does that say about “economic cycles”?'],
+    a:'Export wealth created internal connections: gold pulled people, enslaved labor, cattle, mules and food across the interior, sugar continued on the coast, and the colony’s centre moved toward Rio.'},
+};
+const tg=document.getElementById('toggles'); const boxes={};
+LAYERS.forEach(([id,label,key])=>{
+  const lab=document.createElement('label'); lab.className='toggle';
+  lab.innerHTML=`<input type="checkbox" id="t-${id}"><span><span class="sw"></span>${key}${label}</span>`;
+  tg.appendChild(lab); const cb=lab.querySelector('input'); boxes[id]=cb;
+  cb.addEventListener('change',()=>L[id].classList.toggle('off',!cb.checked));
+});
+const prompts=document.getElementById('prompts'), phead=document.getElementById('phead');
+function setStep(s){
+  document.querySelectorAll('.steps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.step===s));
+  const S=STEP[s]; phead.textContent=S.head; prompts.innerHTML='';
+  S.q.forEach(q=>{const p=document.createElement('p');p.className='prompt';p.textContent=q;prompts.appendChild(p);});
+  const btn=document.createElement('button'); btn.className='reveal'; btn.id='rv-'+s; btn.textContent='Show the idea';
+  const ans=document.createElement('p'); ans.className='answer'; ans.textContent=S.a; ans.hidden=true;
+  btn.addEventListener('click',()=>{ans.hidden=!ans.hidden;btn.textContent=ans.hidden?'Show the idea':'Hide the idea';});
+  prompts.appendChild(btn); prompts.appendChild(ans);
+  LAYERS.forEach(([id])=>{const on=S.on.includes(id), av=S.avail.includes(id);
+    boxes[id].checked=on&&av; boxes[id].disabled=!av; L[id].classList.toggle('off',!(on&&av));});
+  svg.classList.toggle('busy',S.on.includes('settle'));
+  if(selected){selected.classList.remove('sel');selected=null;detail.innerHTML='<p class="note">Click or tap a point on the map to read about it.</p>';}
+}
+document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click',()=>setStep(b.dataset.step)));
+setStep('1750');
+</script>
+
+
+</body>
+</html>

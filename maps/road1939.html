@@ -1,0 +1,193 @@
+﻿<!-- Google Sites: Insert > Embed > Embed code. Paste everything from <!doctype html> to </html>. Make the box tall (about 1200 px). -->
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G9-4Q · 2 WHAT · HIST · Class 5 The Road to 1939 Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --paper: #EFE9DD; --card: #F9F5EC; --line: #CFC5B2; --ink: #1D1C1A; --soft: #5C564D;
+  --land: #E2D9C6; --germany: #8C8578; --new: #A8341F; --old: #D79B85; --italy: #2E5266; --water: #DCE3E1;
+  --display: 'Oswald', 'Trebuchet MS', sans-serif; --body: 'Public Sans', Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; margin: 0; padding: 24px 16px 48px }
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--new); font-weight: 700 }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; text-transform: uppercase; margin: 4px 0 0 }
+.steps { display: flex; flex-wrap: wrap; gap: 8px }
+.steps button { font: 600 14px var(--body); border: 2px solid var(--ink); background: transparent; color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-variant-numeric: tabular-nums }
+.steps button[aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+.steps button:focus-visible { outline: 3px solid var(--new); outline-offset: 2px }
+.main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start }
+@media (max-width: 860px) { .main { grid-template-columns: 1fr } }
+.map { background: var(--water); border: 1px solid var(--line); border-radius: 12px; overflow: hidden }
+.map svg { display: block; width: 100%; height: auto }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 14px; font-size: 13px; color: var(--soft); background: var(--card); border-top: 1px solid var(--line) }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.card .date { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); font-weight: 700 }
+.card h2 { font-family: var(--display); font-weight: 500; text-transform: uppercase; font-size: 30px; line-height: 1.1; margin: 0 }
+.row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 10px }
+.row b { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft) }
+.find { background: rgba(168,52,31,.10); border-radius: 8px; padding: 12px 14px; font-size: 14px }
+.find a { color: var(--new); font-weight: 700 }
+.nav { display: flex; gap: 10px }
+.nav button { font: 600 15px var(--body); border-radius: 8px; padding: 10px 16px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer }
+.nav button.primary { background: var(--ink); color: var(--paper) }
+.nav button:disabled { opacity: .4; cursor: default }
+.note { font-size: 13px; color: var(--soft) }
+svg text { font-family: var(--body); fill: var(--ink); font-size: 13px; letter-spacing: .08em; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round }
+.map svg[hidden] { display: none }
+svg .lbl-strong { fill: var(--ink); font-weight: 700 }
+svg path { transition: fill .35s }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Class 5 · From Fascism to Expansionism</span>
+    <h1>The road to 1939</h1>
+  </header>
+  <nav class="steps" id="steps" aria-label="Events"></nav>
+  <div class="main">
+    <figure class="map" style="margin:0">
+      <svg id="europe" viewBox="0 0 800 600" role="img" aria-label="Schematic map of Central Europe, 1935 to 1939"></svg>
+      <svg id="africa" viewBox="0 0 700 600" role="img" aria-label="Schematic map of the Horn of Africa, 1935" hidden></svg>
+      <figcaption class="legend" id="legend"></figcaption>
+    </figure>
+    <article class="card" aria-live="polite">
+      <span class="date" id="date"></span>
+      <h2 id="title"></h2>
+      <div class="row"><b>What</b><span id="what"></span></div>
+      <div class="row"><b>Idea</b><span id="idea"></span></div>
+      <div class="row"><b>Effect</b><span id="effect"></span></div>
+      <div class="find" id="find"></div>
+      <div class="nav">
+        <button id="prev" type="button">Back</button>
+        <button id="next" class="primary" type="button">Next event</button>
+      </div>
+    </article>
+  </div>
+  <p class="note">Simplified map, not to scale. Borders are approximate. Based on GHDI, “Germany: Territorial Expansion (1935–1939)”, and the USHMM Holocaust Encyclopedia.</p>
+</div>
+<script>
+const P = (lon, lat) => [(lon - 5) * 42, (55.5 - lat) * 62];
+const A = (lon, lat) => [(lon - 32) * 34, (18.5 - lat) * 28];
+const SHAPES = {
+  germany: [[6.0,53.5],[8.5,55.0],[11,54.3],[14.2,53.9],[14.6,52.5],[14.8,51.0],[12.1,50.3],[13.8,48.8],[13.0,47.5],[10.0,47.5],[7.6,47.6],[8.2,49.0],[7.3,49.1],[7.3,49.6],[6.4,49.5],[6.1,50.8],[6.0,51.9]],
+  eprussia: [[19.6,54.4],[22.8,54.4],[22.8,55.2],[21.2,55.4],[19.6,54.6]],
+  saar: [[6.4,49.5],[7.3,49.6],[7.3,49.1],[6.6,49.1]],
+  rhineland: [[6.0,51.9],[7.3,51.9],[8.4,50.0],[8.2,49.0],[7.3,49.1],[7.3,49.6],[6.4,49.5],[6.1,50.8]],
+  austria: [[9.6,47.5],[10.0,47.5],[13.0,47.5],[13.8,48.8],[15.0,49.0],[16.9,48.6],[17.1,47.8],[16.1,46.9],[13.7,46.5],[12.2,47.0],[10.5,46.9],[9.6,47.2]],
+  czech: [[12.1,50.3],[14.8,51.0],[16.3,50.6],[18.6,49.9],[18.0,49.0],[16.9,48.6],[15.0,49.0],[13.8,48.8]],
+  slovakia: [[18.6,49.9],[22.5,49.1],[22.2,48.4],[18.8,47.8],[16.9,48.6],[18.0,49.0]],
+  sudetenN: [[12.1,50.3],[14.8,51.0],[16.3,50.6],[17.7,50.2],[17.5,49.9],[16.2,50.2],[14.7,50.6],[12.9,49.9],[13.6,49.2],[13.8,48.8],[12.8,49.3]],
+  sudetenS: [[13.8,48.8],[15.0,49.0],[16.9,48.6],[16.6,48.95],[15.0,49.35],[14.0,49.15]],
+};
+const AFR = {
+  ethiopia: [[36.5,14.3],[38,14.5],[40,14.4],[42,12.5],[43,11.5],[42.8,10.8],[44,9],[47.9,8],[45,5],[42,4],[41,3.9],[39,3.5],[36,4.5],[35,5.5],[34,8],[34.5,10.5],[36.2,12.5]],
+  eritrea: [[36.5,14.3],[36.9,17],[38.5,18],[39.7,15.3],[41.2,14.3],[43.1,12.7],[42,12.5],[40,14.4],[38,14.5]],
+  somaliland: [[41,-1.7],[41,3.9],[42,4],[45,5],[47.9,8],[49,9.5],[51.2,11.8],[51,10.5],[50.5,9],[48.5,5],[46,2],[43.5,0.5],[42,-1]],
+  british: [[43.2,11.5],[44,9],[47.9,8],[49,9.5],[51.2,11.8],[48,11.2],[45,10.6]],
+};
+const path = (pts, f) => 'M' + pts.map(p => f(...p).map(n => n.toFixed(1)).join(' ')).join('L') + 'Z';
+const ns = 'http://www.w3.org/2000/svg';
+function draw(svg, shapes, f, labels) {
+  for (const [k, pts] of Object.entries(shapes)) {
+    const el = document.createElementNS(ns, 'path');
+    el.setAttribute('d', path(pts, f)); el.setAttribute('id', 'p-' + k);
+    el.setAttribute('stroke', 'var(--paper)'); el.setAttribute('stroke-width', '1.5'); el.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(el);
+  }
+  for (const [txt, lon, lat, strong] of labels) {
+    const t = document.createElementNS(ns, 'text'); const [x, y] = f(lon, lat);
+    t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('text-anchor', 'middle'); t.textContent = txt;
+    if (strong) t.setAttribute('class', 'lbl-strong');
+    svg.appendChild(t);
+  }
+}
+const europe = document.getElementById('europe'), africa = document.getElementById('africa');
+const bgE = document.createElementNS(ns, 'rect'); bgE.setAttribute('width', 800); bgE.setAttribute('height', 600); bgE.setAttribute('fill', 'var(--land)'); europe.appendChild(bgE);
+const bgA = document.createElementNS(ns, 'rect'); bgA.setAttribute('width', 700); bgA.setAttribute('height', 600); bgA.setAttribute('fill', 'var(--water)'); africa.appendChild(bgA);
+draw(europe, SHAPES, P, [['GERMANY',10.5,52,true],['FRANCE',5.9,48.2],['POLAND',19,52.2],['HUNGARY',19.5,47.0],['ITALY',11.5,46.1],['SWITZ.',8.3,46.9],['BERLIN',13.4,52.6],['VIENNA',16.4,48.3],['PRAGUE',14.4,50.1]]);
+draw(africa, AFR, A, [['ETHIOPIA',39.5,8.5,true],['ERITREA',38.3,16.2],['(Italian)',38.3,15.3],['ITALIAN SOMALILAND',46,3.2],['BRITISH',47.5,10.4],['SUDAN',33.5,13],['KENYA',37,1]]);
+const EVENTS = [
+  { key: 'saar', date: 'January 1935', title: 'The Saar returns', view: 'europe',
+    what: 'People in the Saar vote to join Germany.',
+    idea: 'Uniting all Germans.',
+    effect: 'A legal vote. Hitler presents it as a national victory.',
+    find: 'Open the <a href="https://germanhistorydocs.org/en/nazi-germany-1933-1945/germany-territorial-expansion-1935-1939" target="_blank" rel="noopener">GHDI expansion map</a>. Find the Saar.' },
+  { key: 'ethiopia', date: 'October 1935', title: 'Italy invades Ethiopia', view: 'africa',
+    what: 'Mussolini attacks from Eritrea and Somaliland. Ethiopia is conquered in 1936.',
+    idea: 'National greatness, militarism, empire.',
+    effect: 'The League of Nations calls Italy the aggressor and sets sanctions. They fail.',
+    find: 'Search <a href="https://www.loc.gov/item/2005685817/" target="_blank" rel="noopener">Library of Congress: “Italian campaign in Ethiopia” album</a>. Find one photo of Italian troops.' },
+  { key: 'rhineland', date: 'March 1936', title: 'Troops into the Rhineland', view: 'europe',
+    what: 'German soldiers enter a zone Versailles kept empty of troops.',
+    idea: 'Rejecting Versailles, militarism.',
+    effect: 'Breaks the treaty. France and Britain do not act.',
+    find: 'Read <a href="https://encyclopedia.ushmm.org/content/en/article/german-prewar-expansion" target="_blank" rel="noopener">USHMM: “German Prewar Expansion”</a>. Find one fact about rearmament.' },
+  { key: 'austria', date: 'March 1938', title: 'Anschluss: Austria annexed', view: 'europe',
+    what: 'German troops enter Austria. It becomes part of Germany.',
+    idea: 'Ultranationalism: one “Greater Germany”.',
+    effect: 'Breaks the post-war order. No country stops it.',
+    find: 'Search <a href="https://encyclopedia.ushmm.org/content/en/photo/cheering-crowds-greet-hitler-as-he-enters-vienna" target="_blank" rel="noopener">USHMM: “Hitler enters Vienna”</a>. Who is in the crowd?' },
+  { key: 'sudeten', date: 'September 1938', title: 'Munich: the Sudetenland', view: 'europe',
+    what: 'Britain, France and Italy agree to give Germany the Sudetenland.',
+    idea: 'Uniting ethnic Germans.',
+    effect: 'Czechoslovakia loses its border areas. Peace is promised.',
+    find: 'Read the Munich part of <a href="https://encyclopedia.ushmm.org/content/en/article/german-prewar-expansion" target="_blank" rel="noopener">USHMM: “German Prewar Expansion”</a>. Who was at the conference?' },
+  { key: 'czech', date: 'March 1939', title: 'Czech lands occupied', view: 'europe',
+    what: 'German troops take the rest of the Czech lands.',
+    idea: 'Lebensraum: “living space” and conquest.',
+    effect: 'Not German-speaking land. “Uniting Germans” no longer explains it.',
+    find: 'Compare the map now with 1935. What changed? Draw it in your workbook.' },
+];
+const ORDER = ['saar','rhineland','austria','sudeten','czech'];
+const steps = document.getElementById('steps');
+EVENTS.forEach((e, i) => {
+  const b = document.createElement('button'); b.type = 'button';
+  b.textContent = e.date.split(' ')[1] + ' · ' + e.title.split(':')[0];
+  b.addEventListener('click', () => show(i)); steps.appendChild(b);
+});
+let cur = 0;
+function fill(id, c) { const el = document.getElementById(id); if (el) el.setAttribute('fill', c); }
+function show(i) {
+  cur = i; const e = EVENTS[i];
+  [...steps.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  europe.toggleAttribute('hidden', e.view !== 'europe'); africa.toggleAttribute('hidden', e.view !== 'africa');
+  const idx = ORDER.indexOf(e.key);
+  fill('p-germany', 'var(--germany)'); fill('p-eprussia', 'var(--germany)');
+  fill('p-austria', 'var(--card)'); fill('p-czech', 'var(--card)'); fill('p-slovakia', 'var(--card)');
+  fill('p-saar', 'var(--germany)'); fill('p-rhineland', 'var(--germany)');
+  fill('p-sudetenN', 'var(--card)'); fill('p-sudetenS', 'var(--card)');
+  const area = { saar: ['p-saar'], rhineland: ['p-rhineland'], austria: ['p-austria'], sudeten: ['p-sudetenN','p-sudetenS'], czech: ['p-czech'] };
+  ORDER.forEach((k, j) => {
+    if (idx < 0) return;
+    if (j < idx) area[k].forEach(id => fill(id, 'var(--old)'));
+    if (j === idx) area[k].forEach(id => fill(id, 'var(--new)'));
+  });
+  if (idx >= 0 && idx < ORDER.indexOf('czech')) fill('p-czech', 'var(--card)');
+  if (idx >= ORDER.indexOf('czech')) { fill('p-sudetenN', 'var(--old)'); fill('p-sudetenS', 'var(--old)'); }
+  fill('p-ethiopia', 'var(--new)'); fill('p-eritrea', 'var(--italy)'); fill('p-somaliland', 'var(--italy)'); fill('p-british', 'var(--card)');
+  document.getElementById('date').textContent = e.date;
+  document.getElementById('title').textContent = e.title;
+  document.getElementById('what').textContent = e.what;
+  document.getElementById('idea').textContent = e.idea;
+  document.getElementById('effect').textContent = e.effect;
+  document.getElementById('find').innerHTML = '<b>Find it:</b> ' + e.find;
+  document.getElementById('legend').innerHTML = e.view === 'europe'
+    ? '<span><i class="sw" style="background:var(--germany)"></i>Germany</span><span><i class="sw" style="background:var(--old)"></i>Earlier gains</span><span><i class="sw" style="background:var(--new)"></i>This event</span>'
+    : '<span><i class="sw" style="background:var(--italy)"></i>Italian colonies before 1935</span><span><i class="sw" style="background:var(--new)"></i>Invaded, 1935</span>';
+  document.getElementById('prev').disabled = i === 0;
+  document.getElementById('next').disabled = i === EVENTS.length - 1;
+}
+document.getElementById('prev').addEventListener('click', () => show(Math.max(0, cur - 1)));
+document.getElementById('next').addEventListener('click', () => show(Math.min(EVENTS.length - 1, cur + 1)));
+show(0);
+</script>
+</body>
+</html>
